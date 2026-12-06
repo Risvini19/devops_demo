@@ -20,5 +20,4 @@ jobs:
      echo "success! index.html exists"
 
   -name:display sucess message
-   run: echo "CI workflow completed sucessfully!
-   "
+   run: echo "CI workflow completed sucessfully!"
