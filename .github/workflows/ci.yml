@@ -1,20 +1,27 @@
 
-name: My First CI Pipeline
+name: HTML Website CI
 
 on:
   push:
     branches:
       - main
 
-  workflow_dispatch:
+  pull_request:
+    branches:
+      - main
 
 jobs:
-  build:
+  check-html:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout code
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Run CI
-        run: echo "My first DevOps CI pipeline is working!"
+      - name: Check HTML file
+        run: |
+          test -f index.html
+          echo "Success! index.html exists."
+
+      - name: Display success message
+        run: echo "CI workflow completed successfully!"
